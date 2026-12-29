@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>有一句话想对你说</title>
+<meta name="description" content="我写了一封小小的信，想请你亲自打开看看。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="有一句话想对你说">
+<meta property="og:description" content="我写了一封小小的信，想请你亲自打开看看。">
+<!-- 部署后把 content 换成图片的绝对地址，例如 https://你的用户名.github.io/仓库名/og-image.png -->
+<meta property="og:image" content="og-image.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff6f96' d='M16 28C6 20 2 15 2 10a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-4 10-14 18z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!--
+  角色部件与渐变。
+  页面里所有小狗、小猪都由这些部件拼成，所以奔跑、坐下、拥抱时体型和配色完全一致。
+-->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- 小狗：焦糖色 -->
+    <radialGradient id="gDog" cx=".42" cy=".36" r=".8" fx=".3" fy=".2">
+      <stop offset="0" stop-color="#ffebcb"/><stop offset=".5" stop-color="#f7c98f"/><stop offset="1" stop-color="#d6945a"/>
+    </radialGradient>
+    <radialGradient id="gDogEar" cx=".42" cy=".34" r=".85" fx=".3" fy=".2">
+      <stop offset="0" stop-color="#e0aa70"/><stop offset=".55" stop-color="#bf7d47"/><stop offset="1" stop-color="#93562b"/>
+    </radialGradient>
+    <radialGradient id="gDogDark" cx=".42" cy=".34" r=".85" fx=".3" fy=".2">
+      <stop offset="0" stop-color="#dba56c"/><stop offset="1" stop-color="#ad7140"/>
+    </radialGradient>
+    <radialGradient id="gCream" cx=".42" cy=".34" r=".85" fx=".3" fy=".2">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#fff3e2"/><stop offset="1" stop-color="#f0d0ab"/>
+    </radialGradient>
+    <!-- 小猪：粉色。带 R 的是镜像时光从左边照过来的版本 -->
+    <radialGradient id="gPig" cx=".42" cy=".36" r=".8" fx=".3" fy=".2">
+      <stop offset="0" stop-color="#ffe9ee"/><stop offset=".5" stop-color="#ffb8ca"/><stop offset="1" stop-color="#f183a5"/>
+    </radialGradient>
+    <radialGradient id="gPigR" cx=".58" cy=".36" r=".8" fx=".7" fy=".2">
+      <stop offset="0" stop-color="#ffe9ee"/><stop offset=".5" stop-color="#ffb8ca"/><stop offset="1" stop-color="#f183a5"/>
+    </radialGradient>
+    <radialGradient id="gPigEar" cx=".42" cy=".34" r=".85" fx=".3" fy=".2">
+      <stop offset="0" stop-color="#ffc6d5"/><stop offset=".6" stop-color="#f896b3"/><stop offset="1" stop-color="#e06c91"/>
+    </radialGradient>
+    <radialGradient id="gPigEarR" cx=".58" cy=".34" r=".85" fx=".7" fy=".2">
+      <stop offset="0" stop-color="#ffc6d5"/><stop offset=".6" stop-color="#f896b3"/><stop offset="1" stop-color="#e06c91"/>
+    </radialGradient>
+    <radialGradient id="gPigDark" cx=".42" cy=".34" r=".85" fx=".3" fy=".2">
+      <stop offset="0" stop-color="#f8a9c0"/><stop offset="1" stop-color="#d46a8d"/>
+    </radialGradient>
+    <radialGradient id="gPigDarkR" cx=".58" cy=".34" r=".85" fx=".7" fy=".2">
+      <stop offset="0" stop-color="#f8a9c0"/><stop offset="1" stop-color="#d46a8d"/>
+    </radialGradient>
+    <radialGradient id="gPigSnout" cx=".42" cy=".34" r=".85" fx=".3" fy=".2">
+      <stop offset="0" stop-color="#ffd3de"/><stop offset=".55" stop-color="#ffa5be"/><stop offset="1" stop-color="#ea789c"/>
+    </radialGradient>
+    <radialGradient id="gPigSnoutR" cx=".58" cy=".34" r=".85" fx=".7" fy=".2">
+      <stop offset="0" stop-color="#ffd3de"/><stop offset=".55" stop-color="#ffa5be"/><stop offset="1" stop-color="#ea789c"/>
+    </radialGradient>
+    <!-- 鼻头、蹄子 -->
+    <radialGradient id="gNose" cx=".4" cy=".34" r=".8" fx=".3" fy=".2">
+      <stop offset="0" stop-color="#7d5448"/><stop offset="1" stop-color="#3a231c"/>
+    </radialGradient>
+    <radialGradient id="gHoof" cx=".42" cy=".34" r=".85" fx=".3" fy=".2">
+      <stop offset="0" stop-color="#d5839c"/><stop offset="1" stop-color="#a04f6b"/>
+    </radialGradient>
+    <!-- 软阴影、腮红、高光都用渐变做，不用滤镜 -->
+    <radialGradient id="gShadow">
+      <stop offset="0" stop-color="#6b3a4c" stop-opacity=".36"/><stop offset=".6" stop-color="#6b3a4c" stop-opacity=".2"/><stop offset="1" stop-color="#6b3a4c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gContact">
+      <stop offset="0" stop-color="#7a3f55" stop-opacity=".5"/><stop offset=".55" stop-color="#7a3f55" stop-opacity=".28"/><stop offset="1" stop-color="#7a3f55" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gBlush">
+      <stop offset="0" stop-color="#ff6f8f" stop-opacity=".6"/><stop offset="1" stop-color="#ff6f8f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gShine">
+      <stop offset="0" stop-color="#fff" stop-opacity=".72"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gHeart" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffa3bf"/><stop offset="1" stop-color="#ff5a88"/>
+    </linearGradient>
+
+    <!-- 小狗部件 -->
+    <g id="dog-tail">
+      <path d="M4,6 C-14,6 -30,-8 -28,-28 C-27,-40 -13,-42 -11,-31 C-9,-21 -17,-14 -10,-6 C-6,-1 0,-2 6,-2 Z" fill="url(#gDogEar)"/>
+    </g>
+    <g id="dog-leg">
+      <path d="M-11,0 A11,11 0 0 1 11,0 L11,24 Q11,36 0,36 Q-11,36 -11,24 Z" fill="url(#gDog)"/>
+      <ellipse cx="2" cy="30" rx="12" ry="7.5" fill="url(#gCream)"/>
+    </g>
+    <g id="dog-leg-far">
+      <path d="M-11,0 A11,11 0 0 1 11,0 L11,24 Q11,36 0,36 Q-11,36 -11,24 Z" fill="url(#gDogDark)"/>
+      <ellipse cx="2" cy="30" rx="12" ry="7.5" fill="url(#gCream)"/>
+    </g>
+    <g id="dog-body">
+      <ellipse rx="50" ry="37" fill="url(#gDog)"/>
+      <ellipse cx="10" cy="17" rx="30" ry="14" fill="url(#gCream)" opacity=".8"/>
+      <ellipse cx="-16" cy="-20" rx="22" ry="8" fill="url(#gShine)" transform="rotate(-14 -16 -20)"/>
+    </g>
+    <g id="dog-head">
+      <path d="M9,-38 C15,-57 41,-55 42,-36 C42,-27 33,-23 26,-28 Z" fill="url(#gDogDark)"/>
+      <circle r="44" fill="url(#gDog)"/>
+      <ellipse cx="26" cy="15" rx="20" ry="15" fill="url(#gCream)"/>
+      <path d="M31,20 Q37,26 43,19" fill="none" stroke="#6b4433" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="40" cy="7" rx="7" ry="5.4" fill="url(#gNose)"/>
+      <ellipse cx="38" cy="5" rx="2.6" ry="1.5" fill="#fff" opacity=".9"/>
+      <ellipse cx="-10" cy="11" rx="10" ry="6.5" fill="url(#gBlush)"/>
+      <ellipse cx="-16" cy="-27" rx="17" ry="7" fill="url(#gShine)" transform="rotate(-28 -16 -27)"/>
+    </g>
+    <g id="dog-eyes">
+      <ellipse cx="-2" cy="-7" rx="5.6" ry="6.8" fill="#3a2520"/>
+      <circle cx="-3.8" cy="-9.6" r="2.2" fill="#fff"/>
+      <ellipse cx="26" cy="-10" rx="5.2" ry="6.4" fill="#3a2520"/>
+      <circle cx="24.4" cy="-12.4" r="2" fill="#fff"/>
+    </g>
+    <g id="dog-eyes-closed" fill="none" stroke="#3a2520" stroke-width="3" stroke-linecap="round">
+      <path d="M-9,-5 Q-2,-13 5,-5"/>
+      <path d="M20,-8 Q26,-16 32,-8"/>
+    </g>
+    <g id="dog-ear">
+      <path d="M2,-2 C-14,-12 -34,2 -31,30 C-29,47 -10,49 -3,33 C3,20 9,6 2,-2 Z" fill="url(#gDogEar)"/>
+    </g>
+
+    <!-- 小猪部件 -->
+    <g id="pig-tail">
+      <path d="M2,2 C-10,2 -17,-10 -11,-18 C-6,-25 4,-21 3,-14 C2,-9 -5,-9 -5,-14" fill="none" stroke="#ee7fa3" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+    <g id="pig-leg">
+      <path d="M-10,0 A10,10 0 0 1 10,0 L10,18 Q10,28 0,28 Q-10,28 -10,18 Z" fill="url(#gPig)"/>
+      <path d="M-10,18 L10,18 L10,19 Q10,28 0,28 Q-10,28 -10,19 Z" fill="url(#gHoof)"/>
+    </g>
+    <g id="pig-leg-far">
+      <path d="M-10,0 A10,10 0 0 1 10,0 L10,18 Q10,28 0,28 Q-10,28 -10,18 Z" fill="url(#gPigDark)"/>
+      <path d="M-10,18 L10,18 L10,19 Q10,28 0,28 Q-10,28 -10,19 Z" fill="url(#gHoof)"/>
+    </g>
+    <g id="pig-body">
+      <ellipse rx="54" ry="40" fill="url(#gPig)"/>
+      <ellipse cx="-16" cy="-22" rx="24" ry="9" fill="url(#gShine)" transform="rotate(-14 -16 -22)"/>
+    </g>
+    <g id="pig-head">
+      <path d="M10,-37 C8,-52 22,-58 29,-46 C31,-40 27,-34 22,-32 Z" style="fill:url(#gPigDark);fill:var(--p-dark,url(#gPigDark))"/>
+      <circle r="42" style="fill:url(#gPig);fill:var(--p-skin,url(#gPig))"/>
+      <ellipse cx="-11" cy="11" rx="10" ry="6.5" fill="url(#gBlush)"/>
+      <ellipse cx="24" cy="11" rx="15" ry="11.5" style="fill:url(#gPigSnout);fill:var(--p-snout,url(#gPigSnout))"/>
+      <ellipse cx="19.5" cy="11" rx="2.4" ry="3.4" fill="#c4567a"/>
+      <ellipse cx="28.5" cy="11" rx="2.4" ry="3.4" fill="#c4567a"/>
+      <ellipse cx="18.5" cy="5" rx="5" ry="2.2" fill="#fff" opacity=".55"/>
+      <path d="M19,26 Q24,31 29,26" fill="none" stroke="#c4567a" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="pig-eyes">
+      <ellipse cx="-3" cy="-7" rx="5.4" ry="6.6" fill="#3a2520"/>
+      <circle cx="-4.7" cy="-9.5" r="2.1" fill="#fff"/>
+      <ellipse cx="24" cy="-10" rx="5" ry="6.2" fill="#3a2520"/>
+      <circle cx="22.5" cy="-12.3" r="1.9" fill="#fff"/>
+    </g>
+    <g id="pig-eyes-closed" fill="none" stroke="#3a2520" stroke-width="3" stroke-linecap="round">
+      <path d="M-10,-5 Q-3,-13 4,-5"/>
+      <path d="M18,-8 Q24,-16 30,-8"/>
+    </g>
+    <g id="pig-ear">
+      <path d="M-6,4 C-16,-10 -12,-32 4,-32 C15,-32 17,-10 8,6 Z" style="fill:url(#gPigEar);fill:var(--p-ear,url(#gPigEar))"/>
+    </g>
+
+    <!-- 爱心 -->
+    <g id="heart">
+      <path d="M0,15 C-4,10 -15,3 -15,-5 C-15,-11 -10,-14 -6,-14 C-3,-14 -1,-12 0,-9 C1,-12 3,-14 6,-14 C10,-14 15,-11 15,-5 C15,3 4,10 0,15 Z" fill="url(#gHeart)"/>
+      <ellipse cx="-6.5" cy="-7.5" rx="3" ry="1.9" fill="#fff" opacity=".65" transform="rotate(-35 -6.5 -7.5)"/>
+    </g>
+
+    <!-- 背景：一朵云、两层会滚动的远景和地面（宽 780 = 两个 390，滚完一半正好接上） -->
+    <g id="cloud" fill="#fff">
+      <ellipse cx="0" cy="0" rx="36" ry="12"/>
+      <circle cx="-13" cy="-8" r="12"/>
+      <circle cx="6" cy="-13" r="15"/>
+      <circle cx="22" cy="-5" r="10"/>
+    </g>
+    <g id="bg-far">
+      <g opacity=".92">
+        <use href="#cloud" transform="translate(64 92)"/>
+        <use href="#cloud" transform="translate(214 74) scale(.75)"/>
+        <use href="#cloud" transform="translate(322 108)"/>
+        <use href="#cloud" transform="translate(454 92)"/>
+        <use href="#cloud" transform="translate(604 74) scale(.75)"/>
+        <use href="#cloud" transform="translate(712 108)"/>
+      </g>
+      <path d="M0,236 C45,236 75,204 125,204 C175,204 205,228 255,228 C305,228 345,236 390,236 C435,236 465,204 515,204 C565,204 595,228 645,228 C695,228 735,236 780,236 L780,330 L0,330 Z" fill="#ffd3dd"/>
+    </g>
+    <g id="bg-near">
+      <path d="M0,258 C40,258 60,244 95,244 C140,244 170,262 215,262 C260,262 270,248 305,248 C340,248 355,258 390,258 C430,258 450,244 485,244 C530,244 560,262 605,262 C650,262 660,248 695,248 C730,248 745,258 780,258 L780,330 L0,330 Z" fill="#dcf2d1"/>
+      <rect y="284" width="780" height="46" fill="#c9e8be"/>
+      <rect y="284" width="780" height="4" fill="#e6f7de"/>
+      <g id="marks">
+        <path d="M26,302 h20 M118,318 h28 M206,300 h16 M296,316 h24 M346,304 h12" fill="none" stroke="#b3dba7" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M84,285 l-4,-9 M89,285 l0,-11 M94,285 l4,-9 M262,285 l-4,-8 M267,285 l0,-10 M272,285 l4,-8" fill="none" stroke="#b3dba7" stroke-width="2.6" stroke-linecap="round"/>
+        <g fill="#fff"><circle cx="52" cy="263" r="3.4"/><circle cx="160" cy="251" r="3.4"/><circle cx="268" cy="271" r="3.4"/><circle cx="332" cy="257" r="3.4"/></g>
+        <g fill="#ffd66b"><circle cx="52" cy="263" r="1.4"/><circle cx="160" cy="251" r="1.4"/><circle cx="268" cy="271" r="1.4"/><circle cx="332" cy="257" r="1.4"/></g>
+      </g>
+      <use href="#marks" x="390"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="phone" id="phone">
+
+  <button class="music" id="musicBtn" type="button" aria-label="音乐开关">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9,17.5 V5.5 L19,3.5 V15.5" fill="none" stroke="#ee4f7d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="6.5" cy="17.5" r="3" fill="#ee4f7d"/>
+      <circle cx="16.5" cy="15.5" r="3" fill="#ee4f7d"/>
+    </svg>
+  </button>
+
+  <!-- 第 1 步 · 封面：小狗坐着等，小猪从草丛后探头 -->
+  <section class="screen active" id="s1">
+    <div class="cover-text"><p id="coverLine"></p></div>
+    <div class="stage cover">
+      <svg viewBox="0 0 390 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="小狗坐着等，小猪探头看">
+        <use href="#bg-far"/>
+        <use href="#bg-near"/>
+        <rect y="328" width="390" height="92" fill="#c9e8be"/>
+        <path d="M22,366 h26 M318,372 h34 M40,400 h18 M340,404 h22" fill="none" stroke="#b3dba7" stroke-width="3.2" stroke-linecap="round"/>
+        <g transform="translate(40 160.5) scale(.75)">
+          <ellipse class="gshadow" cx="100" cy="186" rx="64" ry="9"/>
+          <g class="bob">
+            <g transform="translate(56 164)"><g class="tail"><use href="#dog-tail"/></g></g>
+            <g transform="translate(88 130) rotate(-40)"><use href="#dog-body"/></g>
+            <ellipse cx="66" cy="160" rx="27" ry="21" fill="url(#gDog)"/>
+            <ellipse cx="92" cy="180" rx="18" ry="8.5" fill="url(#gCream)"/>
+            <g transform="translate(112 140) scale(1.2)"><use href="#dog-leg-far"/></g>
+            <g transform="translate(130 142) scale(1.2)"><use href="#dog-leg"/></g>
+            <g transform="translate(116 72) rotate(-4)"><g class="head">
+              <use href="#dog-head"/>
+              <use href="#dog-eyes" class="eyes"/>
+              <use href="#dog-eyes-closed" class="eyes-closed"/>
+              <g transform="translate(-22 -30)"><g class="ear"><use href="#dog-ear"/></g></g>
+            </g></g>
+          </g>
+        </g>
+        <g class="peek">
+          <g class="flip" transform="translate(352 204) scale(-1 1) rotate(-8)">
+            <use href="#pig-head"/>
+            <use href="#pig-eyes"/>
+            <g transform="translate(-24 -28)"><g class="ear"><use href="#pig-ear"/></g></g>
+          </g>
+        </g>
+        <g class="bush">
+          <circle cx="332" cy="300" r="34" fill="#bfe3b4"/>
+          <circle cx="400" cy="300" r="38" fill="#bfe3b4"/>
+          <circle cx="366" cy="280" r="40" fill="#bfe3b4"/>
+          <ellipse cx="354" cy="262" rx="18" ry="9" fill="#d6efc9" opacity=".85"/>
+          <circle cx="318" cy="292" r="4" fill="#fff"/><circle cx="318" cy="292" r="1.6" fill="#ffd66b"/>
+          <circle cx="348" cy="278" r="4" fill="#ffc2d2"/><circle cx="348" cy="278" r="1.6" fill="#fff"/>
+          <circle cx="382" cy="300" r="4" fill="#fff"/><circle cx="382" cy="300" r="1.6" fill="#ffd66b"/>
+        </g>
+      </svg>
+    </div>
+    <div class="cover-btn"><button class="btn yes" id="btnStart" type="button"></button></div>
+  </section>
+
+  <!-- 第 2 步 · 情书 -->
+  <section class="screen" id="s2">
+    <div class="card" id="card">
+      <svg class="seal" viewBox="-20 -20 40 40" aria-hidden="true"><use href="#heart"/></svg>
+      <div class="letter" id="letter"></div>
+      <button class="btn yes" id="btnNext" type="button"></button>
+    </div>
+  </section>
+
+  <!-- 第 3 / 4 步 · 提问、追跑、拥抱 -->
+  <section class="screen" id="s3">
+    <div class="ask" id="ask">
+      <div class="flee-zone" id="fleeZone"></div>
+      <p class="q-title" id="qTitle"></p>
+      <p class="q-sub" id="qSub"></p>
+      <div class="action" id="action">
+        <div class="btns" id="btns">
+          <button class="btn yes" id="btnYes" type="button"></button>
+          <div class="no-slot"><button class="btn no" id="btnNo" type="button"></button></div>
+        </div>
+        <div class="final" id="final">
+          <svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#heart"/></svg>
+          <p id="finalText"></p>
+        </div>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+     <div class="scene">
+      <svg class="bg" viewBox="0 47 390 283" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <use href="#bg-far" class="scroll far"/>
+        <use href="#bg-near" class="scroll near"/>
+      </svg>
+
+      <div class="actor dog" id="dog">
+        <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="小狗在追">
+          <ellipse class="gshadow" cx="100" cy="186" rx="64" ry="9"/>
+          <g class="bob">
+            <g transform="translate(48 116)"><g class="tail"><use href="#dog-tail"/></g></g>
+            <g transform="translate(66 148)"><g class="leg b2"><use href="#dog-leg-far"/></g></g>
+            <g transform="translate(116 148)"><g class="leg f2"><use href="#dog-leg-far"/></g></g>
+            <g transform="translate(92 126) rotate(6)"><use href="#dog-body"/></g>
+            <g transform="translate(76 150)"><g class="leg b1"><use href="#dog-leg"/></g></g>
+            <g transform="translate(126 150)"><g class="leg f1"><use href="#dog-leg"/></g></g>
+            <g transform="translate(134 74)"><g class="head">
+              <use href="#dog-head"/>
+              <use href="#dog-eyes"/>
+              <g transform="translate(-22 -30)"><g class="ear"><use href="#dog-ear"/></g></g>
+            </g></g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="actor pig" id="pig">
+        <svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMid meet" role="img" aria-label="小猪在跑">
+          <ellipse class="gshadow" cx="100" cy="186" rx="66" ry="9"/>
+          <g class="bob">
+            <g transform="translate(40 120)"><g class="tail"><use href="#pig-tail"/></g></g>
+            <g transform="translate(62 150)"><g class="leg b2"><use href="#pig-leg-far"/></g></g>
+            <g transform="translate(116 150)"><g class="leg f2"><use href="#pig-leg-far"/></g></g>
+            <g transform="translate(90 128) rotate(6)"><use href="#pig-body"/></g>
+            <g transform="translate(72 154)"><g class="leg b1"><use href="#pig-leg"/></g></g>
+            <g transform="translate(126 154)"><g class="leg f1"><use href="#pig-leg"/></g></g>
+            <g transform="translate(134 76)"><g class="head">
+              <use href="#pig-head"/>
+              <use href="#pig-eyes"/>
+              <g transform="translate(-24 -28)"><g class="ear"><use href="#pig-ear"/></g></g>
+            </g></g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 拥抱：同一套部件重新摆出来的姿势 -->
+      <svg class="hugsvg" id="hugSvg" viewBox="0 47 390 283" preserveAspectRatio="xMidYMid meet" role="img" aria-label="小狗和小猪抱在一起">
+        <g transform="translate(226 300) scale(1.04) translate(-200 -300)">
+        <ellipse class="gshadow" cx="200" cy="300" rx="140" ry="12"/>
+        <g class="pair">
+          <g transform="translate(104 262)"><g class="tail"><use href="#dog-tail"/></g></g>
+          <g transform="translate(150 226) rotate(-38)"><use href="#dog-body"/></g>
+          <ellipse cx="124" cy="268" rx="27" ry="21" fill="url(#gDog)"/>
+          <ellipse cx="154" cy="290" rx="18" ry="8.5" fill="url(#gCream)"/>
+          <g transform="translate(216 268)"><use href="#pig-leg-far"/></g>
+          <g transform="translate(280 268)"><use href="#pig-leg-far"/></g>
+          <ellipse cx="204" cy="238" rx="17" ry="34" fill="url(#gContact)"/>
+          <g transform="translate(250 244)"><use href="#pig-body"/></g>
+          <g transform="translate(232 272)"><use href="#pig-leg"/></g>
+          <g transform="translate(292 272)"><use href="#pig-leg"/></g>
+          <g transform="translate(262 164) rotate(-12)"><g class="head">
+            <use href="#pig-head"/>
+            <use href="#pig-eyes-closed"/>
+            <g transform="translate(-24 -28)"><g class="ear"><use href="#pig-ear"/></g></g>
+          </g></g>
+          <g transform="translate(182 136) rotate(14)"><g class="head">
+            <use href="#dog-head"/>
+            <use href="#dog-eyes-closed"/>
+            <g transform="translate(-22 -30)"><g class="ear"><use href="#dog-ear"/></g></g>
+          </g></g>
+          <ellipse cx="220" cy="226" rx="19" ry="13" fill="url(#gContact)"/>
+          <g transform="translate(180 202) rotate(-64)"><g class="arm"><use href="#dog-leg" transform="scale(1.3)"/></g></g>
+        </g>
+        </g>
+      </svg>
+
+     </div>
+    </div>
+    <!-- 爱心单独一层：可以飘出舞台上沿，落在文字后面 -->
+    <div class="hearts-box" id="hearts" aria-hidden="true">
+      <svg class="hearts" viewBox="0 47 390 283" preserveAspectRatio="xMidYMid meet">
+        <g transform="translate(232 76)"><use href="#heart" class="heart h1"/></g>
+        <g transform="translate(268 88)"><use href="#heart" class="heart h2"/></g>
+        <g transform="translate(300 84)"><use href="#heart" class="heart h3"/></g>
+        <g transform="translate(170 92)"><use href="#heart" class="heart h4"/></g>
+        <g transform="translate(352 96)"><use href="#heart" class="heart h5"/></g>
+        <g transform="translate(150 120)"><use href="#heart" class="heart h6"/></g>
+        <g transform="translate(366 128)"><use href="#heart" class="heart h7"/></g>
+      </svg>
+    </div>
+  </section>
+
+</div>
+
+<audio id="bgm" preload="auto" loop playsinline></audio>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
