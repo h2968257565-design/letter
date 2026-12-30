@@ -306,32 +306,39 @@ button { font-family: inherit; }
   height: 100%;
 }
 
-.stage .bg, .scene .bg { overflow: hidden; }
+/* 背景按宽度等比贴底：屏幕矮时裁天空，草地始终铺满且不裁角色 */
+.stage .bg, .scene .bg { top: auto; bottom: 0; height: auto; overflow: hidden; }
 .cover::before { padding-top: 107.6923%; }
 
 /* 提问页的舞台：画面只取草地以上 283 的高度；屏幕太矮时裁掉上方的天空，角色和地面始终贴底 */
 #stage { max-height: calc(100vh - 380px); max-height: calc(100dvh - 380px); }
-#stage::before { padding-top: 72.5641%; }
+#stage::before { padding-top: 117.9487%; }
 
 /* 屏幕很矮时（比如微信里带上下工具栏）：收起提示语，把地方让给舞台和“拒绝”的逃跑范围 */
 @media (max-height: 620px) {
   .q-sub { display: none; }
   .action { height: 84px; }
 }
-.scene { position: absolute; left: 0; bottom: 0; width: 100%; }
-.scene::before { content: ""; display: block; padding-top: 72.5641%; }
+.scene { position: absolute; inset: 0; }
 
-.hearts-box { position: absolute; left: 0; bottom: 0; z-index: 1; width: 100%; pointer-events: none; }
-.hearts-box::before { content: ""; display: block; padding-top: 72.5641%; }
+.hearts-box { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .hearts-box svg { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; overflow: visible; }
 
 .gshadow { fill: url(#gShadow); }
 
-.actor { position: absolute; top: 21.06%; width: 53.3333%; }
+/* 对角线错开：小猪在右上远坡，小狗在左下近草地 */
+.actor {
+  position: absolute;
+  width: 44%;
+  transition: left 0.75s cubic-bezier(0.3, 1, 0.4, 1), top 0.75s cubic-bezier(0.3, 1, 0.4, 1);
+}
 .actor svg { display: block; width: 100%; height: auto; overflow: visible; }
-.actor.dog { left: -3.077%; transition: transform 1.5s cubic-bezier(0.5, 0, 0.3, 1); }
-.actor.pig { left: 51.795%; }
-.actor.dog.catch { transform: translateX(26%); }
+.actor.dog { left: 1%; top: 48%; }
+.actor.pig { left: 58%; top: 12%; }
+
+@media (max-height: 700px) {
+  .actor { width: 34%; }
+}
 
 .bob, .leg, .tail, .ear, .head, .peek, .heart, .arm { transform-origin: 0 0; }
 

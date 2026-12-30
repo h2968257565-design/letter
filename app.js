@@ -120,7 +120,6 @@
   function fitStage() {
     stage.style.minHeight = Math.round(stage.clientWidth * 0.631) + 'px';
   }
-  fitStage();
 
   /* ---------- 第 3 步 · “拒绝”会躲 ---------- */
   var noCount = 0, lastFlee = 0, accepted = false;
@@ -196,8 +195,33 @@
   noMenu(btnNo);
   noMenu(btnYes);
 
+  /* ---------- 第 3 步 · 点“同意”逐步靠近，第 8 下在中央拥抱 ---------- */
+  var yesCount = 0, YES_MAX = 8, hugged = false;
+  var pig = $('pig');
+
+  function layoutChase() {
+    var W = stage.clientWidth, H = stage.clientHeight;
+    if (!W || !H) return;
+    var wPct = dog.offsetWidth / W * 100;
+    var hPct = dog.offsetHeight / H * 100;
+    var t = Math.min(1, yesCount / YES_MAX);
+    // 起点：小狗左下、小猪右上，拉开对角距离
+    var ds = { l: 1, t: 48 };
+    var ps = { l: 58, t: 12 };
+    // 终点：两只中心靠近屏幕中央
+    var de = { l: 44 - wPct / 2, t: 56 - hPct / 2 };
+    var pe = { l: 56 - wPct / 2, t: 46 - hPct / 2 };
+    dog.style.left = (ds.l + (de.l - ds.l) * t).toFixed(2) + '%';
+    dog.style.top = (ds.t + (de.t - ds.t) * t).toFixed(2) + '%';
+    pig.style.left = (ps.l + (pe.l - ps.l) * t).toFixed(2) + '%';
+    pig.style.top = (ps.t + (pe.t - ps.t) * t).toFixed(2) + '%';
+  }
+  fitStage();
+  layoutChase();
+
   window.addEventListener('resize', function () {
     fitStage();
+    layoutChase();
     if (btnNo.classList.contains('free') && !btnNo.classList.contains('gone')) moveNo();
   });
 
@@ -219,22 +243,29 @@
     }, rates.length * 110 + 30);
   }
 
-  function sayYes(e) {
-    if (accepted) return;
-    // 只认真正落在“同意”按钮上的点击（键盘回车除外），防止“拒绝”躲开后的那一下点到别的元素上
-    if (e && e.detail > 0) {
-      var r = btnYes.getBoundingClientRect();
-      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
-    }
+  function hugNow() {
+    if (hugged) return;
+    hugged = true;
     accepted = true;
     ask.classList.add('accepted');
     btns.classList.add('done');
     setTimeout(function () { btnNo.style.display = 'none'; }, 500);
     slowScroll();
     setTimeout(function () { stage.classList.add('stop'); }, 380);
-    setTimeout(function () { dog.classList.add('catch'); }, 480);
-    setTimeout(function () { stage.classList.add('hug'); hearts.classList.add('loved'); }, 2100);
-    setTimeout(function () { finalLine.classList.add('show'); }, 3700);
+    setTimeout(function () { stage.classList.add('hug'); hearts.classList.add('loved'); }, 900);
+    setTimeout(function () { finalLine.classList.add('show'); }, 2500);
+  }
+
+  function sayYes(e) {
+    if (hugged) return;
+    // 只认真正落在“同意”按钮上的点击（键盘回车除外），防止“拒绝”躲开后的那一下点到别的元素上
+    if (e && e.detail > 0) {
+      var r = btnYes.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+    }
+    yesCount++;
+    layoutChase();
+    if (yesCount >= YES_MAX) setTimeout(hugNow, 720);
   }
 
   btnYes.addEventListener('click', sayYes);
