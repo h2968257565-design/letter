@@ -14,6 +14,9 @@
   var letter = $('letter'), card = $('card'), stage = $('stage'), dog = $('dog');
   var ask = $('ask'), action = $('action'), btns = $('btns'), finalLine = $('final');
   var bgm = $('bgm'), musicBtn = $('musicBtn');
+  var gift = $('gift'), bouquetEl = $('bouquet');
+  // 花束模块（bouquet.js）：挂载成完成态，等拥抱 5 秒后播开场动画
+  var bouquet = (window.LoveBouquet && bouquetEl) ? window.LoveBouquet.mount(bouquetEl) : null;
 
   function show(id) {
     for (var k in screens) screens[k].classList.toggle('active', k === id);
@@ -121,6 +124,16 @@
     stage.style.minHeight = Math.round(stage.clientWidth * 0.631) + 'px';
   }
 
+  // 花束保持 460:425 的比例，完整放进舞台（矮屏也不会被裁）
+  function fitBouquet() {
+    if (!bouquetEl) return;
+    var w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    var s = Math.min(w, h * 460 / 425);
+    bouquetEl.style.width = Math.floor(s) + 'px';
+    bouquetEl.style.height = Math.floor(s * 425 / 460) + 'px';
+  }
+
   /* ---------- 第 3 步 · “拒绝”会躲 ---------- */
   var noCount = 0, lastFlee = 0, accepted = false;
   var qTitle = $('qTitle'), qSub = $('qSub'), fleeZone = $('fleeZone'), hearts = $('hearts');
@@ -217,10 +230,12 @@
     pig.style.top = (ps.t + (pe.t - ps.t) * t).toFixed(2) + '%';
   }
   fitStage();
+  fitBouquet();
   layoutChase();
 
   window.addEventListener('resize', function () {
     fitStage();
+    fitBouquet();
     layoutChase();
     if (btnNo.classList.contains('free') && !btnNo.classList.contains('gone')) moveNo();
   });
@@ -254,6 +269,14 @@
     setTimeout(function () { stage.classList.add('stop'); }, 380);
     setTimeout(function () { stage.classList.add('hug'); hearts.classList.add('loved'); }, 900);
     setTimeout(function () { finalLine.classList.add('show'); }, 2500);
+    // 拥抱 5 秒后：拥抱画面淡出，花束交叉淡入并播放开花动画
+    var hold = C.hugToBouquet == null ? 5000 : Number(C.hugToBouquet) || 0;
+    setTimeout(function () {
+      fitBouquet();
+      stage.classList.add('bloom');
+      gift.classList.add('show');
+      if (bouquet) bouquet.play();
+    }, 900 + hold);
   }
 
   function sayYes(e) {

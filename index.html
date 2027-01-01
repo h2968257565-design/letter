@@ -12,6 +12,7 @@
 <meta property="og:image" content="og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ff6f96' d='M16 28C6 20 2 15 2 10a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 5-4 10-14 18z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="bouquet.css">
 </head>
 <body>
 
@@ -361,7 +362,11 @@
         </g>
         </g>
       </svg>
+     </div>
 
+     <!-- 拥抱 5 秒后交叉淡入的花束（花束模块自带的样式都限定在 .lb 下） -->
+     <div class="gift" id="gift" aria-hidden="true">
+       <div id="bouquet"></div>
      </div>
     </div>
     <!-- 爱心单独一层：可以飘出舞台上沿，落在文字后面 -->
@@ -382,6 +387,7 @@
 
 <audio id="bgm" preload="auto" loop playsinline></audio>
 <script src="config.js"></script>
+<script src="bouquet.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

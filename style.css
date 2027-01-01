@@ -376,6 +376,30 @@ button { font-family: inherit; }
 .hugsvg .tail { animation: wag 0.45s ease-in-out infinite alternate; }
 .hugsvg .ear { animation: flop 1.4s ease-in-out infinite; }
 
+/* ---------- 第 5 步 · 花束（拥抱 5 秒后与拥抱画面交叉淡入） ---------- */
+.gift {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.3s ease, visibility 0s linear 1.3s;
+}
+.gift.show {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 1.3s ease;
+}
+/* 尺寸由 app.js 的 fitBouquet() 按舞台实际宽高算好（保持 460:425，不裁切） */
+.gift .lb { max-width: 100%; max-height: 100%; }
+/* 拥抱画面淡出，花束淡入；爱心继续飘 */
+.stage .scene { transition: opacity 1.3s ease; }
+.stage.bloom .scene { opacity: 0; }
+
 .heart { opacity: 0; }
 .loved .heart { animation: floatA 3.2s ease-in infinite; }
 .loved .heart.h2, .loved .heart.h5 { animation-name: floatB; animation-duration: 3.8s; }

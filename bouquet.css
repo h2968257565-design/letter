@@ -1,0 +1,114 @@
+/* 花束模块样式。所有规则都限定在 .lb 根节点下 */
+
+/* 开场动画的关键帧。作用在 .lb-l 各层上（SVG 内部的分组）。
+   时间表见计划书第 7 节：包装和丝带先升起，叶片再长出来，花朵逐朵弹开。 */
+@keyframes lb-rise {
+  from { transform: translateY(55%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+@keyframes lb-grow {
+  from { transform: scaleY(0.02); opacity: 0; }
+  60%  { opacity: 1; }
+  to   { transform: scaleY(1); opacity: 1; }
+}
+@keyframes lb-pop {
+  0%   { transform: scale(0); opacity: 0; }
+  55%  { transform: scale(1.14); opacity: 1; }
+  75%  { transform: scale(0.94); }
+  100% { transform: scale(1); opacity: 1; }
+}
+/* 补全块：等挡住它的那一层出现后再显现 */
+@keyframes lb-extfade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+/* 飘落的花瓣 */
+@keyframes lb-petal {
+  0%   { opacity: 0; transform: translate(var(--x), -700px) rotate(0deg); }
+  12%  { opacity: 1; }
+  50%  { opacity: 1; transform: translate(calc(var(--x) - var(--sway)), 3200px) rotate(calc(var(--rot) * 0.5)); }
+  88%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(calc(var(--x) + var(--sway)), 6900px) rotate(var(--rot)); }
+}
+/* 整束花的轻摆。摆动加在外层 .lb-sway 容器上，不加在 SVG 内的 <g> 上，
+   浏览器只做合成，不重画。 */
+@keyframes lb-sway {
+  0%   { transform: rotate(0deg); }
+  25%  { transform: rotate(1.2deg); }
+  50%  { transform: rotate(0deg); }
+  75%  { transform: rotate(-1.2deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.lb {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 460px;          /* 设计尺寸 460×425，窄屏按比例缩下来 */
+  aspect-ratio: 460 / 425;
+  overflow: hidden;
+}
+/* 整束花的容器：摇摆加在这里 */
+.lb-sway {
+  position: absolute;
+  inset: 0;
+  transform-origin: 49.57% 87.53%;   /* 整束花的底部中心（1× 坐标 208,372 → 460×425 里�� 228,372） */
+}
+.lb-svg {
+  position: absolute;
+  left: 4.35%;               /* 20 / 460 */
+  top: 0;
+  display: block;
+  width: 91.3%;              /* 420 / 460 */
+  height: 100%;
+}
+.lb-svg path {
+  stroke-width: 4px;          /* SVG 用户单位（16× 坐标），相当于 1× 下的 0.25px */
+  stroke-linejoin: round;
+}
+/* 飘落的花瓣：叠在花束上面，不占布局 */
+.lb-petals {
+  position: absolute;
+  left: 4.35%;
+  top: 0;
+  width: 91.3%;
+  height: 100%;
+  pointer-events: none;
+}
+/* 每层的 transform 都在 SVG 的用户坐标里算，参考框取 viewBox */
+.lb .lb-l {
+  transform-box: view-box;
+}
+/* 播放中：各层按 build.py 生成的规则做开场动画 */
+.lb.lb-play .lb-l {
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(.22,.85,.3,1);
+}
+/* 补全块：跟住挡住它的那一层（延迟写在每个 path 的 style 里） */
+.lb.lb-play .lb-ext {
+  animation: lb-extfade 1ms linear both;
+}
+/* 飘落的花瓣：开场结束后才开始循环；done() 状态下不出现（完成态要和参考图一致） */
+.lb:not(.lb-play) .lb-petals {
+  display: none;
+}
+.lb.lb-play .lb-petal {
+  transform-box: view-box;
+  animation: lb-petal var(--dur) linear calc(var(--d) + 2600ms) infinite both;
+}
+/* 整束花的摇摆：开场结束后开始 */
+.lb.lb-play .lb-sway {
+  animation: lb-sway 7s ease-in-out 2600ms infinite;
+}
+/* 奶油色纸 + 细颗粒（预览页用；接入别的页面时可以不加这个类） */
+.lb-paper {
+  background: #f4f0ea;
+}
+.lb-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='lb-grain' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.4' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='-0.07 0 0 0 1  0 -0.07 0 0 1  0 0 -0.07 0 1  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23lb-grain)'/%3E%3C/svg%3E");
+}

@@ -47,6 +47,8 @@ window.LOVE_CONFIG = {
 
   // 第 4 步 · 抱在一起之后出现的最后一句
   finalLine: "以后，我会一直粘着你的，姐姐！",
+  // 拥抱几秒之后交叉淡入花束（毫秒）
+  hugToBouquet: 5000,
 
   // 背景音乐：和 index.html 同目录下的文件名。文件不存在时页面照常运行
   music: "bgm.mp3",
